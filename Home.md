@@ -92,7 +92,7 @@ let z = !x; // false
 Functions are reusable pieces of code that can be defined and called from elsewhere.
 ```rust
 fn foo() {
-	broadcast("Hello, World!");
+    broadcast("Hello, World!");
 }
 ```
 Functions are declared using the `fn` keyword, followed by a name, and a list of (potentially empty) parameters that the function receives. A return type can also be optionally specified using the `->` symbol followed by a type. (If omitted, the function does not return anything)
