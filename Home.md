@@ -51,7 +51,7 @@ fn bar() {
 
 You can optionally specify the type of a variable when it is declared:
 ```rust
-let x; int = 10;
+let x: int = 10;
 ```
 The compiler will usually infer the variable's type from the value you assign it. However, in a few cases, you may need to specify the type yourself.
 
