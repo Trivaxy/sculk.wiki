@@ -217,8 +217,9 @@ fn fibonacci(n: int) -> int {
 They are discussed further in the list section.
 ```rust
 let nums = [1, 2, 3];
+
 foreach x in nums {
-	broadcast(x);
+    broadcast(x);
 }
 ```
 
@@ -228,7 +229,7 @@ let i = 0;
 for i = 1; i <= x; i++ {
     if i == 3 { continue; }
     if i == x / 2 {
-	    break;
+        break;
     }
 }
 
@@ -275,7 +276,7 @@ fn broadcast_all(list: [int]) {
 ```rust
 fn broadcast_all(list: [int]) {
     foreach x in list {
-	    broadcast(x);
+	broadcast(x);
     }
 }
 ```
