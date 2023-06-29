@@ -223,17 +223,17 @@ foreach x in nums {
 }
 ```
 
-To provide extra control over loops, you can use the `break` and `continue` statements. `break` will terminate and exit its enclosing loop, and `continue` will skip the current iteration and move onto the next.
+To provide extra control over loops, you can use the `break` statement to terminate and exit the enclosing loop.
 ```rust
 let i = 0;
+let x = 10;
 for i = 1; i <= x; i++ {
-    if i == 3 { continue; }
     if i == x / 2 {
         break;
     }
 }
 
-broadcast(i == x / 2); // true if x != 6, assuming x > i
+broadcast(i == 5); // true
 ```
 
 # Lists
