@@ -131,7 +131,7 @@ You can specify that a parameter is `const`. Doing so will prevent you from modi
 Typically, `const` *parameters* are only useful when working with reference types (See the `Types` section TODO: link).
 
 ```rust
-fn foo(const list: [i32]) {
+fn foo(const list: [int]) {
     push(list, 10); // error
 }
 ```
@@ -186,7 +186,7 @@ fn fibonacci(n: int) -> int {
     let a = 0;
     let b = 1;
     
-    for let i = 0; i < n; i++ {
+    for let i = 0; i < n; i += 1 {
 	    let t = a;
 	    a = b;
 	    b += t;
@@ -203,10 +203,10 @@ fn fibonacci(n: int) -> int {
     let i = 0;
     
     while i < n {
-	    let t = a;
-	    a = b;
-	    b += t;
-	    i++;
+	let t = a;
+	a = b;
+	b += t;
+	i += 1;
     }
 
     return a;
@@ -227,7 +227,7 @@ To provide extra control over loops, you can use the `break` statement to termin
 ```rust
 let i = 0;
 let x = 10;
-for i = 1; i <= x; i++ {
+for i = 1; i <= x; i += 1 {
     if i == x / 2 {
         break;
     }
@@ -248,7 +248,7 @@ Assigning an *empty* list to a variable requires you to specify the variable's t
 
 ```rust
 let empty = []; // error: what type does the list hold? Sculk doesn't know
-let empty: [i32] = []; // ok!
+let empty: [int] = []; // ok!
 ```
 You can access elements in a list like so:
 ```rust
@@ -267,7 +267,7 @@ It is important to note that indexing a list with a *variable* instead of a cons
 That said, lists remain a very useful tool. 
 ```rust
 fn broadcast_all(list: [int]) {
-    for let i = 0; i < list.len; i++ {
+    for let i = 0; i < list.len; i += 1 {
         broadcast(list[i]);
     }
 }
