@@ -1,22 +1,24 @@
 # Tutorial
 Sculk is a small programming language with a simple syntax and a small set of rules. Many of the typical features in most other languages are present in Sculk, and if you have some prior programming experience, the language will feel familiar to you.
 
-Keep in mind that as Sculk is still a new project that is in development, breaking changes to the language can happen at any point. This page will be constantly updated to reflect those changes.
+This page details Sculk's design and how it will look once most of the features are implemented. That said, keep in mind that since Sculk is still a project that is in development, breaking changes to the language's design can happen at any point. Those changes will be reflected here on a best effort basis.
+
+Features that have been implemented will be tagged with ✓. Unimplemented features are tagged with ✗. Work-in-progress features are tagged with 🚧. If there is no tag, then the feature is implemented.
 
 # Variables
-Sculk allows you to define variables that hold a piece of data.
+✓ Sculk allows you to define variables that hold a piece of data.
 ```rust
 let x = 10;
 let y = x + 2;
 ```
-The `let` keyword is used to define a new variable. You must always *initialize* variables when they are created.
+✓ The `let` keyword is used to define a new variable. You must always *initialize* variables when they are created.
 You can also re-assign variables if needed.
 ```rust
 x = 5;
 y = x - 2;
 ```
 
-A variable cannot be accessed outside its scope. This is invalid:
+✓ A variable cannot be accessed outside its scope. This is invalid:
 ```rust
 fn foo() {
     let x = 10;
@@ -27,7 +29,7 @@ fn bar() {
    let y = x; // invalid, x is not in this scope
 }
 ```
-A variable that is defined outside functions is a *global variable,* and can be accessed from within any scope.
+✗ A variable that is defined outside functions is a *global variable,* and can be accessed from within any scope.
 ```rust
 let x = 10;
 
@@ -35,7 +37,7 @@ fn foo() {
     let y = x; // this is fine
 }
 ```
-Re-declaring a variable will *shadow* earlier definitions for the duration of the new variable's scope.
+🚧 Re-declaring a variable will *shadow* earlier definitions for the duration of the new variable's scope.
 ```rust
 let x = 10;
 
@@ -49,20 +51,20 @@ fn bar() {
 }
 ```
 
-You can optionally specify the type of a variable when it is declared:
+✓ You can optionally specify the type of a variable when it is declared:
 ```rust
 let x: int = 10;
 ```
 The compiler will usually infer the variable's type from the value you assign it. However, in a few cases, you may need to specify the type yourself.
 
-Using `const` instead of the `let` keyword will make the variable *constant*, meaning it cannot be changed after it has been initialized.
+✗ Using `const` instead of the `let` keyword will make the variable *constant*, meaning it cannot be changed after it has been initialized.
 ```rust
 const x = 10;
 x += 1; // error
 ```
 
 # Math
-Sculk supports all the fundamental arithmetic operations. Namely, addition, subtraction, multiplication, division, and modulo. These correspond to scoreboard operations in-game.
+✓ Sculk supports all the fundamental arithmetic operations. Namely, addition, subtraction, multiplication, division, and modulo. These correspond to scoreboard operations in-game.
 
 Arithmetic expressions are evaluated with typical operator precedence.
 ```rust
@@ -71,24 +73,24 @@ let y = 10 * (x - 2) / 2; // 25
 let z = y % 2; // 1
 ```
 
-More advanced mathematical functions such as square roots, exponentials, logarithms, etc. are available as part of Sculk's standard library.
+✗ More advanced mathematical functions such as square roots, exponentials, logarithms, etc. are available as part of Sculk's standard library.
 TODO: Elaborate on this once such functions are implemented ^
 
-Sculk supports comparison operators, namely `>`, `>=`, `<`, `<=`, `==`, `!=`. They will always produce a boolean value.
+✓ Sculk supports comparison operators, namely `>`, `>=`, `<`, `<=`, `==`, `!=`. They will always produce a boolean value.
 ```rust
 let x = 5 < 6; // true
 let y = x != x; // false
 let z = 6 >= 6; // true
 ```
 
-Furthermore, the logical operators AND, OR and NOT are also supported on boolean types (`&&`, `||`, `!`).
+✓ Furthermore, the logical operators AND, OR and NOT are also supported on boolean types (`&&`, `||`, `!`).
 ```rust
 let x = 5 < 6 && 9 > 3; // true
 let y = x || 6 > 7; // true
 let z = !x; // false
 ```
 
-# Functions
+# Functions ✓
 Functions are reusable pieces of code that can be defined and called from elsewhere.
 ```rust
 fn foo() {
@@ -127,7 +129,7 @@ fn foo() {
 ```
 A function that takes no parameters can be called with an empty parameter list, e.g `foo();`
 
-You can specify that a parameter is `const`. Doing so will prevent you from modifying the parameter. In addition, any `const` variable or parameter cannot be passed as a non-`const` parameter.
+✗ You can specify that a parameter is `const`. Doing so will prevent you from modifying the parameter. In addition, any `const` variable or parameter cannot be passed as a non-`const` parameter.
 Typically, `const` *parameters* are only useful when working with reference types (See the `Types` section TODO: link).
 
 ```rust
@@ -136,12 +138,12 @@ fn foo(const list: [int]) {
 }
 ```
 
-Functions cannot be defined inside other functions. This may change in the future.
+✗ Functions cannot be defined inside other functions. This may change in the future.
 
 **Note** that functions in Sculk are not one-to-one equivalent to functions in Minecraft. In many cases, a single Sculk function can correspond to multiple .mcfunction files after compilation. You do not need to worry about this unless you are trying to interface directly with the generated .mcfunction files.
 TODO: add a link elaborating on this ^
 
-# Control Flow
+# Control Flow ✓
 As with many other languages, Sculk has `if` statements which allow you to conditionally execute code.
 ```rust
 fn broadcast_even(x: int) {
@@ -176,9 +178,9 @@ fn foobar(x: int) {
 ```
 # Loops
 Looping in Sculk can be done in two ways:
-- `for` loops
-- `while` loops
-- `foreach` loops
+- `for` loops ✓
+- `while` loops ✓
+- `foreach` loops ✗
 
 `for` loops in Sculk are based on the way C does it. They include an initialization statement that runs first, then a condition check that runs before every iteration (terminating the loop if it is false), and finally a post-loop statement.
 ```rust
@@ -236,7 +238,7 @@ for i = 1; i <= x; i += 1 {
 broadcast(i == 5); // true
 ```
 
-# Lists
+# Lists ✗
 Lists are Sculk's primary structure of storing collections of data. They are written as a comma-separated sequence of values enclosed in square brackets.
 ```rust
 let numbers = [2, 0, 2, 3];
@@ -292,7 +294,7 @@ There are several built-in functions to manipulate lists:
 
 (See the section on `Types` to understand `none`)
 
-# Strings
+# Strings ✗
 There are many cases where working with sequences of characters is needed. Sculk provides a `string` data type that represents such sequences of characters.
 ```rust
 let x = "Hello, World!";
@@ -305,7 +307,7 @@ There are several functions that can be used to manipulate strings:
 - there's other functions too, TODO: add them here
 
 
-# Structures
+# Structures 🚧
 Structures allow you to create your own data types. They provide a mechanism for bundling different instances of data together as one.
 ```rust
 struct BlockPos {
@@ -346,7 +348,7 @@ fn up(pos: BlockPos) -> BlockPos {
     return BlockPos(pos.x, pos.y + 1, pos.z);
 }
 ```
-# Command Literals
+# Command Literals ✓
 While many things are possible using only Sculk, there are rare scenarios where you simply cannot express an action using only Sculk code. The solution in this scenario is to use *command literals*, which allow you to embed commands directly into your files.
 ```rust
 fn tp_all_to(x: int, y: int, z: int) {
@@ -364,7 +366,7 @@ Bear in mind that command literals should never be your first resort. They are m
 
 TODO: Add a link/tutorial on how to make command literals interface with regular sculk code. Bit of a topic
 
-# Event Handlers
+# Event Handlers ✗
 Events are Sculk's primary way of signaling that *some* in-game event has happened. Sculk allows you to define a function as an *event handler*, meaning that the function will be called whenever this event occurs in-game. 
 
 Many events have information associated with them, and those are passed into the event handler as arguments.
@@ -393,13 +395,13 @@ TODO: Figure out what events are useful, how to actually be able to implement th
 
 # Types
 Sculk supports a handful of built-in data types.
-- `int`: Represents a 32-bit integer
-- `bool`: Booleans with only `true` and `false` as possible values
-- `fixed`: Represents a 32-bit fixed-point number. See the `Fixed Point Numbers` section. TODO: Link
-- `[T]`: A list containing elements of type `T`. See the `Lists` section. TODO: Link
-- `string`: A sequence of characters
+- `int`: Represents a 32-bit integer ✓
+- `bool`: Booleans with only `true` and `false` as possible values ✓
+- `fixed`: Represents a 32-bit fixed-point number. See the `Fixed Point Numbers` section. TODO: Link ✗
+- `[T]`: A list containing elements of type `T`. See the `Lists` section. TODO: Link ✗
+- `string`: A sequence of characters ✗
 
-Users can define their own structure types (see the `Structures` section TODO: Link).
+Users can define their own structure types (see the `Structures` section TODO: Link). 🚧
 
 It is important to note that, even in Sculk, types have different semantics when it comes to assigning and passing to functions. More specifically, some types are *copy* types, while others are *reference* types.
 
@@ -449,7 +451,7 @@ fn world(str: string) {
 }
 ```
 
-Sculk also supports the concept of *optional types*. These are types who may have a value, or have a special value of `none`. The concept is very akin to nullable types in other languages.
+✗ Sculk also supports the concept of *optional types*. These are types who may have a value, or have a special value of `none`. The concept is very akin to nullable types in other languages.
 
 To turn a type into an optional type, simply append `?` at the end. The compiler cannot infer if a variable is an optional type, so you must always specify it manually.
 ```rust
@@ -473,11 +475,11 @@ if x != none { broadcast(x); }
 
 // Both work.
 ```
-Inside a guarded if clause, the variable's type will transform from `T?` to `T`.
+✗ Inside a guarded if clause, the variable's type will transform from `T?` to `T`.
 
 The only criteria for guarded if clauses is that the condition check must guarantee that the variable is not `none`, as such, a condition like `if y > z && x`is also valid.
 
-Sometimes, you only want to use the value in an optional type if it is present, otherwise supplying your own value. Sculk provides the `or` keyword for this purpose, which will return the optional type's value if it is not `none`, otherwise it will return another given value.
+✗ Sometimes, you only want to use the value in an optional type if it is present, otherwise supplying your own value. Sculk provides the `or` keyword for this purpose, which will return the optional type's value if it is not `none`, otherwise it will return another given value.
 ```rust
 let x: int? = none;
 let y = x or 4;
