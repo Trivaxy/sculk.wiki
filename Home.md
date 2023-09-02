@@ -37,19 +37,6 @@ fn foo() {
     let y = x; // this is fine
 }
 ```
-🚧 Re-declaring a variable will *shadow* earlier definitions for the duration of the new variable's scope.
-```rust
-let x = 10;
-
-fn foo() {
-    let x = 2;
-    broadcast(x); // 2
-}
-
-fn bar() {
-    broadcast(x); // 10
-}
-```
 
 ✓ You can optionally specify the type of a variable when it is declared:
 ```rust
