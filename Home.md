@@ -1,5 +1,5 @@
 # Tutorial
-Sculk is a small programming language with a simple syntax and a small set of rules. Many of the typical features in most other languages are present in Sculk, and if you have some prior programming experience, the language will feel familiar to you.
+Sculk is a small programming language with a simple syntax and a small set of rules. Many of the typical features in most other languages are present in Sculk, and if you have some prior programming experience, the language will feel familiar to you. You can quickly grasp Sculk by reading through this page in ~20 minutes.
 
 This page details Sculk's design and how it will look once most of the features are implemented. That said, keep in mind that since Sculk is still a project that is in development, breaking changes to the language's design can happen at any point. Those changes will be reflected here on a best effort basis.
 
