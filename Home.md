@@ -232,7 +232,7 @@ let numbers = [2, 0, 2, 3];
 let just_one = [1];
 let maybe_three = [1, 2, 4];
 ```
-Lists are **homogenous**, that is, they can only contain one type of data. This means you cannot have a list that contains integers *and* booleans.
+Lists are **homogenous**, that is, they can only contain one type of data. This means you cannot have a list that contains, for example, integers *and* booleans.
 Assigning an *empty* list to a variable requires you to specify the variable's type explicitly. The type of a list is denoted as `[T]`, where `T` is the type of the list's contents.
 
 ```rust
@@ -246,38 +246,33 @@ broadcast(numbers[0]); // 2
 broadcast(numbers[1]); // 5
 broadcast(numbers[2]); // 9
 ```
-Lists can contain other lists:
-```rust
-let too_many_lists = [[0, 1, 2], [0], [3, 1]];
-let foo: [[bool]] = []; // A list of lists of bools
-```
-It is important to note that indexing a list with a *variable* instead of a constant **can incur a performance hit**. This is due to a limitation in the way Minecraft commands work, which requires Sculk to traverse the list until it reaches the element at the index. What this means is that an expression like `baz[23]` will be fast, but an expression like `baz[x]` will require Sculk to perform `x` iterations until the value is retrieved, which can be slow. (There are exceptions to this due to certain compiler optimizations)
 
-That said, lists remain a very useful tool. 
+An example of iterating through a list:
 ```rust
 fn broadcast_all(list: [int]) {
     for let i = 0; i < list.len; i += 1 {
         broadcast(list[i]);
     }
-}
-```
-`list.len` returns the number of elements in the list (no iteration needed). Although the above code may be optimized by the compiler to reduce the amount of searching, there is a better and safer way to iterate through lists using the `foreach` loop mentioned earlier.
-```rust
-fn broadcast_all(list: [int]) {
-    foreach x in list {
-	broadcast(x);
+
+    // A more concise way to loop is with foreach:
+    foreach i in list {
+        broadcast(i);
     }
 }
 ```
-This is guaranteed to be done in a linear amount of time, while the `for` loop alternative was less safe in that regard. In general:
-- If you need to access random elements in a list with a variable, be cautious with performance (e.g try caching, moving frequently visited elements to the front of the list, etc)
-- If all you need is to iterate through a list, prefer `foreach` as it guarantees linear time
+`list.len` returns the number of elements in the list.
+
+Lists can contain other lists:
+```rust
+let too_many_lists = [[0, 1, 2], [0], [3, 1]];
+let foo: [[bool]] = []; // A list of lists of bools
+```
 
 There are several built-in functions to manipulate lists:
-- `push(list, val)`: adds `val` to the end of the list
-- `pop(list, val)`: removes the value at the end of the list and returns it, or `none` if the list is empty
-- `remove(list, index)`: removes the value at the specified index and returns it, or `none` if the list is empty/the index is out of bounds
-- `clear(list)`: removes all elements in the list, turning it empty. This is advisable over setting the list to an empty list
+- `List.push(val)`: adds `val` to the end of the list
+- `List.pop()`: removes the value at the end of the list and returns it, or `none` if the list is empty
+- `List.remove(index)`: removes the value at the specified index and returns it, or `none` if the list is empty/the index is out of bounds
+- `List.clear()`: removes all elements in the list, turning it empty. This is advisable over setting the list to an empty list
 
 (See the section on `Types` to understand `none`)
 
@@ -289,8 +284,8 @@ let x = "Hello, World!";
 Strings are written as text enclosed by quotes `"`. Strings can contain any character *with the exception of* `"`, `'`, `\`. This is due to internal limitations, but may be resolved in the future.
 
 There are several functions that can be used to manipulate strings:
-- `concat(string1, string2)`: appends `string2` to the end of `string1`
-- `substr(string, start, end)`: returns a new string that is a slice of `string` from `start` (inclusive) to `end` (exclusive)
+- `str1.append(str2)`: creates a new string containing `str2` appended to the end of `str1`
+- `str.substr(start, end)`: returns a new string that is a slice of `string` from `start` (inclusive) to `end` (exclusive)
 - there's other functions too, TODO: add them here
 
 
@@ -335,6 +330,34 @@ fn up(pos: BlockPos) -> BlockPos {
     return BlockPos(pos.x, pos.y + 1, pos.z);
 }
 ```
+
+It is possible to bundle functionality into structs by defining functions within them. Those functions can be called with the `.` operator.
+```rust
+struct BlockPos {
+    x: int,
+    y: int,
+    z: int
+
+    static fn new(x: int, y: int, z: int) -> BlockPos {
+        return BlockPos(x, y, z);
+    }
+
+    fn offset(dx: int, dy: int, dz: int) {
+        self.x += dx;
+        self.y += dy;
+        self.z += dz;
+    }
+}
+```
+When a function is defined inside a struct, it is said to be a member or a method of the struct. If the function is labelled `static`, it becomes associated with the struct's name only but not its values. Otherwise, the function is an instance method that can access the struct's fields and modify them by using the `self` keyword.
+
+Calling the methods can be done like so:
+```rust
+let bp = BlockPos.new(-2, 0, 8); // this calls the static method 'new'
+
+bp.offset(0, 5, 0); // this calls the instance method 'offset', and modifies bp in-place
+```
+
 # Command Literals ✓
 While many things are possible using only Sculk, there are rare scenarios where you simply cannot express an action using only Sculk code. The solution in this scenario is to use *command literals*, which allow you to embed commands directly into your files.
 ```rust
@@ -347,7 +370,7 @@ fn tp_all_to(x: int, y: int, z: int) {
     /kill @e[tag=tmptp,limit=1];
 }
 ```
-Command literals are prefixed with a `/` and must end with a `;`. Anything can be put into a command literal, even if it is an invalid Minecraft command. The compiler will insert the literal in the position it appears in when generating the output .mcfunction files. You can place command literals anywhere a statement is expected.
+Command literals are prefixed with a `/` and must end with a `;`. Anything can be put into a command literal, even if it is an invalid Minecraft command. The compiler will insert the literal in the position it appears in when generating the output .mcfunction files. You can place command literals anywhere a statement is expected. Macros work as well by using `/$`, however, this makes it more complicated to call the Sculk function and it is generally discouraged.
 
 Bear in mind that command literals should never be your first resort. They are meant to be used only when necessary, as they are not be checked by the compiler and can produce erratic or incorrect behavior if used improperly.
 
@@ -464,7 +487,7 @@ if x != none { broadcast(x); }
 ```
 ✗ Inside a guarded if clause, the variable's type will transform from `T?` to `T`.
 
-The only criteria for guarded if clauses is that the condition check must guarantee that the variable is not `none`, as such, a condition like `if y > z && x`is also valid.
+The only criteria for guarded if clauses is that the condition check must guarantee that the variable is not `none`, as such, a condition like `if y > z && x` is also valid.
 
 ✗ Sometimes, you only want to use the value in an optional type if it is present, otherwise supplying your own value. Sculk provides the `or` keyword for this purpose, which will return the optional type's value if it is not `none`, otherwise it will return another given value.
 ```rust
