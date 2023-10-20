@@ -122,4 +122,12 @@ This might sound bad, but there are several things Sculk does to help mitigate t
 
 - Scoreboard allocation: If a list has a fixed size at compile time, it can be promoted to green data and allocated on the scoreboard.
 
+- Forced de-allocation: Sculk exposes functions that allow you to de-allocate memory.
+    - `Mem.free(key)`: This deallocates the given key. If the key doesn't have corresponding data, nothing happens.
+    - `Mem.bomb()`: Deallocates all memory.
+
+## MemKey
+
+MemKey is a special, built-in Sculk type that represents a key to some data living in storage. It is a copy type, and acts as an opaque handle to data. You often will not interact with this type unless you are doing explicit memory manipulation. It is not possible to construct a MemKey directly - these can only be created by the memory allocator.
+
 
