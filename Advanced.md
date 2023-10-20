@@ -115,4 +115,11 @@ The first option that was considered is creating a garbage collector at runtime,
 
 The second option is plain reference counting. Instead of just holding a key, hold both a key and a reference count, and then delete the key once nothing references the data. This would also likely affect performance, and may break if the user creates a circular reference.
 
-The third option, and the direction Sculk is likely to go in for now, is old-fashioned *bump allocation*. There would be no GC or reference counting - instead, when the allocator is called, it simply "bumps" its internal counter and returns the next available spot. This means that the allocator is extremely fast, but it comes at a cost: individual keys cannot be freed. This means your program's memory usage can only *grow*, but rarely shrinks.
+The third option, and the direction Sculk is likely to go in for now, is old-fashioned *bump allocation*. There would be no GC or reference counting - instead, when the allocator is called, it simply "bumps" its internal counter and returns the next available spot. This means that the allocator is extremely fast, but it comes at a cost: memory is not freed automatically. This means your program's memory usage can only *grow*, but rarely shrinks.
+
+This might sound bad, but there are several things Sculk does to help mitigate the problem:
+- Isolating data: If a function allocates data in storage but does not return or pass the allocation out of the function, then we can say that the data does not *escape* the function. In this scenario, the memory allocator is skipped entirely, because it is safe to allocate the data at a fixed location and then reuse it whenever needed.
+
+- Scoreboard allocation: If a list has a fixed size at compile time, it can be promoted to green data and allocated on the scoreboard.
+
+
