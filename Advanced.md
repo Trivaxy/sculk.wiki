@@ -32,7 +32,7 @@ Sculk will often do a good job deciding which functions should be inlined, but y
 
 # Memory Management
 
-Sculk is a high-level language. Some of the features it offers rely on some underlying memory allocation scheme, which sounds strange: why would a language compiling to *datapacks* require something like a memory allocator? How would that even work?
+Sculk is a high-level language. Some of the features it offers rely on some underlying memory allocation scheme, which sounds strange: why would a language compiling to *datapacks* require something like a memory allocator? How would that even work? Isn't that slow?
 
 To answer that question, let's go through a rough overview of how memory in Sculk works, and how exactly data gets stored and passed around.
 
