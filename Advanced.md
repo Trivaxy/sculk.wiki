@@ -63,7 +63,7 @@ function math:api/is_prime
 
 The glue .mcfunction will handle translating everything, calling the Sculk function and returning the values.
 
-The return value of the function will be placed at `#rv <pack_name>_<glue function name>`.
+The return value of the function will be placed at `#return <pack_name>_<glue function name>`.
 
 ```mcfunction
 # pass in the parameter n
