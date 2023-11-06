@@ -58,7 +58,7 @@ It can be called like so:
 scoreboard players set n math_is_prime 9
 
 # call the function
-function api/is_prime
+function math:api/is_prime
 ```
 
 The glue .mcfunction will handle translating everything, calling the Sculk function and returning the values.
@@ -70,7 +70,7 @@ The return value of the function will be placed at `#rv <pack_name>_<glue functi
 scoreboard players set n math_is_prime 9
 
 # call the function
-function api/is_prime
+function math:api/is_prime
 
 # access the return value
 scoreboard players operation ... = #return math_is_prime
