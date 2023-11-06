@@ -30,6 +30,24 @@ inline fn add(a: int, b: int) -> int {
 
 Sculk will often do a good job deciding which functions should be inlined, but you may rarely find it useful to force an inline for performance reasons.
 
+# Exporting Functions
+
+Sometimes, you may want other datapack authors to be able to call your functions even if they are not using Sculk (for example, if you are creating a library). By default, functions compiled by Sculk end up in a format that Sculk itself understands but is difficult to consume if someone is using another framework or writing commands by hand.
+
+To make your Sculk function available to everyone, you need to use the `export` keyword.
+
+```rust
+export fn is_prime(n: int) -> bool {
+  for let i = 2; i * i <= n; i += 1 {
+    if n % i == 0 { return false; }
+  }
+
+  return true;
+}
+```
+
+Exported functions, when compiled, will generate an extra .mcfunction file in the `data/<datapack>/functions/api` directory of your resulting datapack. This function file acts as an interface that allows people to be able to call your Sculk function, no matter what they are using.
+
 # Memory Management
 
 Sculk is a high-level language. Some of the features it offers rely on some underlying memory allocation scheme, which sounds strange: why would a language compiling to *datapacks* require something like a memory allocator? How would that even work? Isn't that slow?
@@ -123,21 +141,3 @@ Sculk is likely to go in the second direction, to provide automatic memory manag
 ## MemKey
 
 MemKey is a Sculk type that represents a key to some data living in storage. It is a copy type, and acts as an opaque handle to data. You often will not interact with this type unless you are doing explicit memory manipulation. It is not possible to construct a MemKey directly - these can only be created by the memory allocator.
-
-# Exporting Functions
-
-Sometimes, you may want other datapack authors to be able to call your functions even if they are not using Sculk (for example, if you are creating a library). By default, functions compiled by Sculk end up in a format that Sculk itself understands but is difficult to consume if someone is using another framework or writing commands by hand.
-
-To make your Sculk function available to everyone, you need to use the `export` keyword.
-
-```rust
-export fn is_prime(n: int) -> bool {
-  for let i = 2; i * i <= n; i += 1 {
-    if n % i == 0 { return false; }
-  }
-
-  return true;
-}
-```
-
-Exported functions, when compiled, will generate an extra .mcfunction file in the `data/<datapack>/functions/api` directory of your resulting datapack. This function file acts as an interface that allows people to be able to call your Sculk function, no matter what they are using.
