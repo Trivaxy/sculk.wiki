@@ -46,7 +46,48 @@ export fn is_prime(n: int) -> bool {
 }
 ```
 
-Exported functions, when compiled, will generate an extra .mcfunction file in the `data/<datapack>/functions/api` directory of your resulting datapack. This function file acts as an interface that allows people to be able to call your Sculk function, no matter what they are using.
+Exported functions, when compiled, will generate an extra .mcfunction file in the `data/<datapack>/functions/api` directory of your resulting datapack. It will act as an interface that allows people to be able to call your Sculk function, no matter what they are using.
+
+Passing in parameters to this glue mcfunction file is done by setting the scoreboard values it expects. Sculk parameters will map to the slot at `<parameter name> <pack name>_<glue function name>`. 
+
+As an example, `is_prime` takes a parameter `n` and the datapack name is `math`. The glue .mcfunction will be located at `data/math/functions/api/is_prime.mcfunction`.
+
+It can be called like so:
+```mcfunction
+# pass in the parameter n
+scoreboard players set n math_is_prime 9
+
+# call the function
+function api/is_prime
+```
+
+The glue .mcfunction will handle translating everything, calling the Sculk function and returning the values.
+
+The return value of the function will be placed at `#rv <pack_name>_<glue function name>`.
+
+```mcfunction
+# pass in the parameter n
+scoreboard players set n math_is_prime 9
+
+# call the function
+function api/is_prime
+
+# access the return value
+scoreboard players operation ... = #return math_is_prime
+```
+
+To better understand how to interface with exported functions, check out the internal representation of Sculk types.
+
+# Internal Data Representation
+
+This section is mostly useful if you are using command literals or working with exported functions, in order to know how to pass and interpret values.
+
+- `int`: Just a regular number. These can be passed as-is.
+- `bool`: Represented as an integer. It has the value of `0` if false, and `1` if true.
+- `fixed`: Represented by an integer whose last 2 digits are treated as decimal points. For example,`1.00` is internally represented as `100`.
+- `[T]`: Represented by an integer that acts as the list's *key*. If you have an array that you want to pass into Sculk, you must **lift** (TODO: explain) it, which gives you a key to the array that can be passed. Accessing the key can be done directly or via unlifting the array.
+- `String`: Represented as an integer that acts as the string's *key*. You must lift and unlift strings the same way you would with arrays.
+- `T?`: Represented as two integers. The first has the same representation as a `bool` and represents if the value is `none`. The second contains the actual value (if any), otherwise it is a garbage value.
 
 # Memory Management
 
