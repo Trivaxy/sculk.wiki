@@ -166,7 +166,7 @@ fn foobar(x: int) {
 # Loops
 Looping in Sculk can be done in two ways:
 - `for` loops ✓
-- `while` loops ✓
+- `while` loops ✗
 - `foreach` loops ✗
 
 `for` loops in Sculk are based on the way C does it. They include an initialization statement that runs first, then a condition check that runs before every iteration (terminating the loop if it is false), and finally a post-loop statement.
