@@ -509,3 +509,61 @@ fn foo() {
     broadcast(bar(none)); // 10
 }
 ```
+
+# Imports and Modules
+
+To promote re-use and project hygiene, Sculk allows you to separate your code into different files. A single Sculk file is called a *module*. In order to access another module's contents from within your own file, you will need to use the `import` keyword followed by a relative path to the module.
+
+For example:
+
+```rust
+// math.sculk
+
+fn max(a: int, b: int) -> int {
+    if (a > b) { return a; }
+    return b;
+}
+```
+
+```rust
+// array.sculk
+
+import 'math'; // bring in the math module
+
+fn find_max(a: [int]) -> bool {
+    let r = a[0];
+    
+    foreach n in a {
+        r = math.max(r, n);
+    }
+
+    return r;
+}
+```
+
+As seen above, a module's name is simply the name of the file, and accessing its contents is done with the `.` operator.
+
+When specifying the path to a Sculk module, directories are separated via `/`, and `..` refers to the current directory's parent.
+For example:
+```
+your_project/
+├─ foo.sculk
+├─ buzz.sculk
+├─ util/
+│  ├─ baz.sculk
+│  ├─ extra/
+│  │  ├─ bee.sculk
+```
+
+If `foo` wanted to import the `baz`, `buzz`, and `bee` modules, it would specify them like so:
+```rust
+import 'buzz';
+import 'util/baz';
+import 'util/extra/bee';
+```
+
+If `bee` wanted to import `baz`, `buzz`, and `foo`, it would specify them like so:
+```rust
+import '../baz';
+import '../../buzz';
+import '../../foo';
