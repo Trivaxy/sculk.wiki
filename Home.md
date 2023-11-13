@@ -567,3 +567,6 @@ If `bee` wanted to import `baz`, `buzz`, and `foo`, it would specify them like s
 import '../baz';
 import '../../buzz';
 import '../../foo';
+```
+
+At the moment, Sculk has no design for controlling visibility, meaning that importing a module will expose all of its contents to you.
