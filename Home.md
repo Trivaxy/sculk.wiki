@@ -558,7 +558,7 @@ your_project/
 If `foo` wanted to import the `baz`, `buzz`, and `bee` modules, it would specify them like so:
 ```rust
 import 'buzz';
-import 'util/baz';
+import "util/baz"; // you can use double quotes instead of single quotes too
 import 'util/extra/bee';
 ```
 
@@ -567,6 +567,13 @@ If `bee` wanted to import `baz`, `buzz`, and `foo`, it would specify them like s
 import '../baz';
 import '../../buzz';
 import '../../foo';
+```
+
+When importing a module, you can also specify an alias for it, which can be useful for resolving name clashes (or just for personal preference).
+```rust
+import 'util/math' as m;
+
+let v = m.max(..);
 ```
 
 At the moment, Sculk has no design for controlling visibility, meaning that importing a module will expose all of its contents to you.
