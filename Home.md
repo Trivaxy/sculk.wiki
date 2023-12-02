@@ -464,12 +464,13 @@ fn world(str: string) {
 
 ✗ Sculk also supports the concept of *optional types*. These are types who may have a value, or have a special value of `none`. The concept is very akin to nullable types in other languages.
 
-To turn a type into an optional type, simply append `?` at the end. The compiler cannot infer if a variable is an optional type, so you must always specify it manually.
+To turn a type into an optional type, simply append `?` at the end. Sometimes the compiler cannot infer if a variable is an optional type, in which case you must specify it manually.
 ```rust
 let x: int? = 5;
 let y: fixed? = none;
 let z = none; // error, z has an unknown type
 ```
+
 Optional types will always either hold a valid value, or have a value of `none` if a value is absent.
 It is not possible to access an optional type's value directly, as it may be `none`. Instead, accessing its value is *only* valid if it happens inside a *guarded if clause*. 
 ```rust
