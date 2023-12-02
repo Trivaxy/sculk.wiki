@@ -239,6 +239,7 @@ Assigning an *empty* list to a variable requires you to specify the variable's t
 let empty = []; // error: what type does the list hold? Sculk doesn't know
 let empty: [int] = []; // ok!
 ```
+
 You can access elements in a list like so:
 ```rust
 let numbers = [2, 5, 9];
