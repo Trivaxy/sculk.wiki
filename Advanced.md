@@ -28,7 +28,7 @@ inline fn add(a: int, b: int) -> int {
 }
 ```
 
-Sculk will often do a good job deciding which functions should be inlined, but you may rarely find it useful to force an inline for performance reasons.
+Misusage of `inline` can lead to the generated datapack being bloated. Sculk will often do a good job deciding which functions should be inlined, but you may rarely find it useful to force an inline for performance reasons.
 
 # Exporting Functions
 
