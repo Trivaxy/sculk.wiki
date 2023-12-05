@@ -149,7 +149,8 @@ fn broadcast_even(x: int) {
     }
 }
 ```
-To test if one out of many conditions is true, Sculk also allows you to chain `else if` statements.
+
+Sculk also allows you to chain `else if` statements.
 ```rust
 fn foobar(x: int) {
     if x % 2 == 0 {
@@ -163,6 +164,28 @@ fn foobar(x: int) {
     }
 }
 ```
+
+In certain scenarios, you may want to execute one of multiple actions based on a **discrete** value. A `jump` statement allows you to construct a jump table which will pick a branch to execute based on that given value.
+```rust
+fn price(material: string) -> int {
+    jump material {
+        "dirt" -> return 1,
+        "copper" -> return 5,
+        "gold" -> return 13,
+        "diamond" -> return 30,
+        _ -> {
+            broadcast("unknown material!");
+            return 0;
+        }
+    }
+}
+```
+Every arm in the jump statement consists of a `int`, `bool`, `fixed` or `string` constant on the left, followed by a `->`, then the statement(s) on the right to execute. The `_` arm is executed if none of the other arms match, and it may be omitted.
+
+The two primary reasons you may want to use a jump table are:
+- cleaner syntax when matching on distinct values, instead of chaining many `else if` statements
+- when you have numerous arms, a jump table is much more efficient than chaining `else if` statements
+
 # Loops
 Looping in Sculk can be done in two ways:
 - `for` loops ✓
