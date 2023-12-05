@@ -130,8 +130,8 @@ fn foo(const list: [int]) {
 **Note** that functions in Sculk are not one-to-one equivalent to functions in Minecraft. In many cases, a single Sculk function can correspond to multiple .mcfunction files after compilation. You do not need to worry about this unless you are trying to interface directly with the generated .mcfunction files.
 TODO: add a link elaborating on this ^
 
-# Control Flow ✓
-As with many other languages, Sculk has `if` statements which allow you to conditionally execute code.
+# Control Flow 🚧
+✓ As with many other languages, Sculk has `if` statements which allow you to conditionally execute code.
 ```rust
 fn broadcast_even(x: int) {
     if is_even(x) {
@@ -139,7 +139,7 @@ fn broadcast_even(x: int) {
     }
 }
 ```
-`if` statements expect a boolean value/expression as their condition. You can also execute code in an `else` clause if this condition turns out to be false.
+✓ `if` statements expect a boolean value/expression as their condition. You can also execute code in an `else` clause if this condition turns out to be false.
 ```rust
 fn broadcast_even(x: int) {
     if is_even(x) {
@@ -150,7 +150,7 @@ fn broadcast_even(x: int) {
 }
 ```
 
-Sculk also allows you to chain `else if` statements.
+✓ Sculk also allows you to chain `else if` statements.
 ```rust
 fn foobar(x: int) {
     if x % 2 == 0 {
@@ -165,7 +165,7 @@ fn foobar(x: int) {
 }
 ```
 
-In certain scenarios, you may want to execute one of multiple actions based on a **discrete** value. A `jump` statement allows you to construct a jump table which will pick a branch to execute based on that given value.
+✗ In certain scenarios, you may want to execute one of multiple actions based on a **discrete** value. A `jump` statement allows you to construct a jump table which will pick a branch to execute based on that given value.
 ```rust
 fn price(material: string) -> int {
     jump material {
