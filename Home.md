@@ -553,7 +553,7 @@ fn max(a: int, b: int) -> int {
 ```rust
 // array.sculk
 
-import 'math'; // bring in the math module
+import "math"; // bring in the math module
 
 fn find_max(a: [int]) -> bool {
     let r = a[0];
@@ -582,21 +582,21 @@ your_project/
 
 If `foo` wanted to import the `baz`, `buzz`, and `bee` modules, it would specify them like so:
 ```rust
-import 'buzz';
-import "util/baz"; // you can use double quotes instead of single quotes too
-import 'util/extra/bee';
+import "buzz";
+import "util/baz";
+import "util/extra/bee";
 ```
 
 If `bee` wanted to import `baz`, `buzz`, and `foo`, it would specify them like so:
 ```rust
-import '../baz';
-import '../../buzz';
-import '../../foo';
+import "../baz";
+import "../../buzz";
+import "../../foo";
 ```
 
 When importing a module, you can also specify an alias for it, which can be useful for resolving name clashes (or just for personal preference).
 ```rust
-import 'util/math' as m;
+import "util/math" as m;
 
 let v = m.max(..);
 ```
