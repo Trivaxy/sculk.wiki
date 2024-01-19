@@ -317,8 +317,8 @@ There are several functions that can be used to manipulate strings:
 Structures allow you to create your own data types. They provide a mechanism for bundling different instances of data together as one.
 ```rust
 struct BlockPos {
-    x: int,
-    y: int,
+    x: int
+    y: int
     z: int
 }
 ```
@@ -358,8 +358,8 @@ fn up(pos: BlockPos) -> BlockPos {
 It is possible to bundle functionality into structs by defining functions within them. Those functions can be called with the `.` operator.
 ```rust
 struct BlockPos {
-    x: int,
-    y: int,
+    x: int
+    y: int
     z: int
 
     static fn new(x: int, y: int, z: int) -> BlockPos {
