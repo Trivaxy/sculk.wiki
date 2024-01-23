@@ -313,7 +313,7 @@ There are several functions that can be used to manipulate strings:
 - there's other functions too, TODO: add them here
 
 
-# Structures 🚧
+# Structures ✓
 Structures allow you to create your own data types. They provide a mechanism for bundling different instances of data together as one.
 ```rust
 struct BlockPos {
@@ -333,7 +333,7 @@ broadcast(block_pos.z); // 30
 ```
 Structures can contain any data member in their fields, including lists or other structs. The only exception is that a structure is not allowed to contain itself, either directly or indirectly.
 
-It is important to note that structs are always *assigned and passed by copy*. For example:
+It is important to note that, by default, structs are always *assigned and passed by copy*. For example:
 ```rust
 let pos1 = BlockPos(0, 10, 0);
 let pos2 = pos1; // pos2 is a copy of pos1
@@ -366,20 +366,50 @@ struct BlockPos {
         return BlockPos(x, y, z);
     }
 
-    fn offset(dx: int, dy: int, dz: int) {
-        self.x += dx;
-        self.y += dy;
-        self.z += dz;
+    fn offset(dx: int, dy: int, dz: int) -> BlockPos {
+        return BlockPos(
+            self.x + dx,
+            self.y + dy,
+            self.z + dz
+        );
     }
 }
 ```
-When a function is defined inside a struct, it is said to be a member or a method of the struct. If the function is labelled `static`, it becomes associated with the struct's name only but not its values. Otherwise, the function is an instance method that can access the struct's fields and modify them by using the `self` keyword.
+When a function is defined inside a struct, it is said to be a member or a _method_ of the struct. If the function is labelled `static`, it becomes associated with the struct's name only but not its values. Otherwise, the function is an instance method that can access the struct's fields by using the `self` keyword.
 
-Calling the methods can be done like so:
+It is important to note that modifying `self` will not modify the caller struct, as `self` is a copy! For example:
 ```rust
-let bp = BlockPos.new(-2, 0, 8); // this calls the static method 'new'
+struct Counter {
+    val: int
 
-bp.offset(0, 5, 0); // this calls the instance method 'offset', and modifies bp in-place
+    fn increment(by: int) {
+        self.val += by;
+    }
+}
+
+fn foo() {
+    let c = Counter(0);
+    c.increment(5);
+    braodcast(c.val); // 0, not 5!
+}
+```
+In other words, underneath the hood `c.increment(5)` looks like `Counter.increment(c, 5)`, and since we know structs are passed by copy as default, it makes sense why this wouldn't actually modify `c`. We can discuss other techniques in the TODO: Reference and Allocation section.
+
+Static methods can be called by accessing the type directly. For example:
+```rust
+struct Vector {
+    x: int
+    y: int
+    z: int
+
+    static fn unit(val: int) -> Vector {
+        return Vector(val, val, val);
+    }
+}
+
+fn foo() {
+    let v = Vector.unit(10);
+}
 ```
 
 # Command Literals ✓
