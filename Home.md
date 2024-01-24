@@ -597,7 +597,7 @@ fn test() {
 }
 ```
 
-If you invoke `test`, you'll notice that despite us calling the `restart` function and passing in our clock, it remains unchanged. This is simply because `Clock` is a structure, [https://github.com/Trivaxy/sculk/wiki#types](which is a copy type), and thus passing `clock` into the function actually created a copy of it and passed that instead.
+If you invoke `test`, you'll notice that despite us calling the `restart` function and passing in our clock, it remains unchanged. This is simply because `Clock` is a structure, [which is a copy type](https://github.com/Trivaxy/sculk/wiki#types), and thus passing `clock` into the function actually created a copy of it and passed that instead.
 
 This is obviously not the behavior we want. It'd be nice if we could pass in a *reference* to the clock rather than a copy. Now is a good time to introduce two new keywords: `box` and `ref`.
 
@@ -605,11 +605,50 @@ This is obviously not the behavior we want. It'd be nice if we could pass in a *
 
 `ref` is a keyword that can be placed before any type, which transforms that type into a *reference* type that can refer to a value that exists elsewhere.
 
-Put in simpler terms, if we have an expression of type `T`, then `box expression` will return a `ref T`, which `ref T` itself being the type.
+Put in simpler terms, if we have an expression of type `T`, then `box expression` will box the value and return the type `ref T`.
 
 Let's fix our code and explain more thoroughly how it works:
+```rust
+struct Clock {
+    seconds: int
+    hours: int
+}
 
+fn restart(clock: ref Clock) {
+    clock.seconds = 0;
+    clock.hours = 0;
+}
 
+// Now we'll test....
+fn test() {
+    let clock = box Clock(0, 12);
+    
+    restart(clock);
+    broadcast(clock.hours);
+}
+```
+
+Our code now functions as intended. If we print `clock.hours`, we'll see that it indeed has been set to `0`. This is because we changed our `restart` function to accept a *reference* to a clock, and to obtain a reference to pass in, we `box`ed our clock and got back a type of `ref Clock`.
+
+`ref T` can appear anywhere a type is expected as they are also valid types; you are not limited to function signatures:
+```rust
+struct HoldReference {
+    vector: ref Vector
+    a: ref int
+}
+```
+```rust
+fn foo() {
+    let g = box 5;
+    let a: ref int = g; // the type is only specified for clarity, it's not needed here
+
+    a -= 1;
+
+    broadcast(g); // 4
+}
+```
+
+One last important fact to mention is that you are responsible for *freeing* boxed values when you no longer need them. Values that have been boxed will sit in memory under your management, and while not freeing them isn't disastrous, it will cause memory leaks. It is also important to only free boxed values when there is nothing holding a reference to them, otherwise they will refer to a boxed value that no longer exists, which in turn can lead to strange behavior from your datapack!
 
 # Imports and Modules
 
