@@ -559,6 +559,7 @@ x = 10;
 let y = x or 4;
 broadcast(y); // 10
 ```
+
 ```rust
 fn bar(x: int?) -> int {
     // or has the lowest precedence in expressions, so this equivalent to x or (5 * 2)
@@ -570,6 +571,45 @@ fn foo() {
     broadcast(bar(none)); // 10
 }
 ```
+
+# References and Boxing
+
+Sometimes, the copy semantics of certain types may not be desirable, whether it be for performance reasons, or you would like to mutate a value from several places.
+
+To solve this, Sculk allows you to create and hold *references* to values that have been *boxed*. We'll explain by examining this snippet of code, understand why it doesn't work, and how we can fix it:
+```rust
+struct Clock {
+    seconds: int
+    hours: int
+}
+
+fn restart(clock: Clock) {
+    clock.seconds = 0;
+    clock.hours = 0;
+}
+
+// Now we'll test....
+fn test() {
+    let clock = Clock(0, 12);
+    
+    restart(clock);
+    broadcast(clock.hours);
+}
+```
+
+If you invoke `test`, you'll notice that despite us calling the `restart` function and passing in our clock, it remains unchanged. This is simply because `Clock` is a structure, [https://github.com/Trivaxy/sculk/wiki#types](which is a copy type), and thus passing `clock` into the function actually created a copy of it and passed that instead.
+
+This is obviously not the behavior we want. It'd be nice if we could pass in a *reference* to the clock rather than a copy. Now is a good time to introduce two new keywords: `box` and `ref`.
+
+`box` is a keyword that can be placed before any expression. It causes the resulting value of that expression to get *boxed*, which means you can now obtain references to it.
+
+`ref` is a keyword that can be placed before any type, which transforms that type into a *reference* type that can refer to a value that exists elsewhere.
+
+Put in simpler terms, if we have an expression of type `T`, then `box expression` will return a `ref T`, which `ref T` itself being the type.
+
+Let's fix our code and explain more thoroughly how it works:
+
+
 
 # Imports and Modules
 
