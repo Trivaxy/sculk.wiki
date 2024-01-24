@@ -466,7 +466,7 @@ Sculk supports a handful of built-in data types.
 - `[T]`: A list containing elements of type `T`. See the `Lists` section. TODO: Link ✗
 - `string`: A sequence of characters ✗
 
-Users can define their own structure types (see the `Structures` section TODO: Link). 🚧
+Users can define [their own types](https://github.com/Trivaxy/sculk/wiki#structures-) as well.
 
 It is important to note that, even in Sculk, types have different semantics when it comes to assigning and passing to functions. More specifically, some types are *copy* types, while others are *reference* types.
 
@@ -496,25 +496,30 @@ fn foo() {
 }
 ```
 
-Reference types are always passed and assigned through a reference to them instead of producing a copy. Different variables or arguments that are set to the same data will point to the same piece of data (if it's a reference type). Only two types in Sculk are reference types:
+Reference types are always passed and assigned through a reference to them instead of producing a copy. Different variables or arguments that are set to the same value will point to the same piece of data (if it's a reference type). Only two types in Sculk are reference types:
 - Lists
 - Strings
 
-These types will always behave as reference types, avoiding copies when passed into functions or assigned to variables. 
+These types will always behave as reference types, avoiding copies when passed into functions or assigned to variables, and thus modifiable from anywhere.
 ```rust
 fn foo() {
-	let my_str = "Hello, ";
-	world(my_str);
-	broadcast(my_str); // "Hello, World"
-	let still_my_str = my_str;
-	concat(still_my_str, "!!!");
-	broadcast(my_str); // "Hello, World!!!"
+    let my_str = "Hello, ";
+    world(my_str);
+
+    broadcast(my_str); // "Hello, World"
+
+    let still_my_str = my_str;
+    concat(still_my_str, "!!!");
+
+    broadcast(my_str); // "Hello, World!!!"
 }
 
 fn world(str: string) {
     concat(str, "World");
 }
 ```
+
+It is possible to create a *reference value* for when copy semantics may not be suitable for you.
 
 ✗ Sculk also supports the concept of *optional types*. These are types who may have a value, or have a special value of `none`. The concept is very akin to nullable types in other languages.
 
