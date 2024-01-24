@@ -199,14 +199,15 @@ fn fibonacci(n: int) -> int {
     let b = 1;
     
     for let i = 0; i < n; i += 1 {
-	    let t = a;
-	    a = b;
-	    b += t;
+	let t = a;
+	a = b;
+	b += t;
     }
 
     return a;
 }
 ```
+
 `while` loops contain only a condition check, and will keep executing until the condition is false.
 ```rust
 fn fibonacci(n: int) -> int {
