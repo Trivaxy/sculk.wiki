@@ -650,6 +650,23 @@ fn foo() {
 
 One last important fact to mention is that you are responsible for *freeing* boxed values when you no longer need them. Values that have been boxed will sit in memory under your management, and while not freeing them isn't disastrous, it will cause memory leaks. It is also important to only free boxed values when there is nothing holding a reference to them, otherwise they will refer to a boxed value that no longer exists, which in turn can lead to strange behavior from your datapack!
 
+Freeing a boxed value can be done by using the `free` keyword, followed by an expression which results in a reference type. For example:
+```rust
+fn foo() {
+    let x = box 10;
+    free x;
+
+    free box 5; // also valid, but useless
+
+    let a = box true;
+    let b = a;
+
+    free a; // dangerous! b now refers to a value that doesn't exist
+
+    let c = box false; // this value isn't freed... memory leak!
+}
+```
+
 # Imports and Modules
 
 To promote re-use and project hygiene, Sculk allows you to separate your code into different files. A single Sculk file is called a *module*. In order to access another module's contents from within your own file, you will need to use the `import` keyword followed by a relative path to the module.
