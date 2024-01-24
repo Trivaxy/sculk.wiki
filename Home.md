@@ -572,7 +572,7 @@ fn foo() {
 }
 ```
 
-# References and Boxing
+# References and Boxing ✗
 
 Sometimes, the copy semantics of certain types may not be desirable, whether it be for performance reasons, or you would like to mutate a value from several places.
 
@@ -667,7 +667,7 @@ fn foo() {
 }
 ```
 
-# Imports and Modules
+# Imports and Modules ✗
 
 To promote re-use and project hygiene, Sculk allows you to separate your code into different files. A single Sculk file is called a *module*. In order to access another module's contents from within your own file, you will need to use the `import` keyword followed by a relative path to the module.
 
