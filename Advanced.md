@@ -174,11 +174,19 @@ The first option that was considered is creating a garbage collector at runtime,
 
 The second option is plain reference counting. This means that every spot in memory keeps count of how many keys point to it, and once it reaches 0, it is automatically freed. This is much more lightweight and reasonable than garbage collection.
 
-The third option is old-fashioned *bump allocation*. There would be no GC or reference counting - instead, when the allocator is called, it simply "bumps" its internal counter and returns the next available spot. This means that the allocator is extremely fast, but it comes at a cost: memory is not freed automatically, and cannot be freed individually. This means your program's memory usage can only *grow*, but rarely shrinks.
+The third option is old-fashioned manual memory management. When the allocator is called, you are the one responsible for freeing the data that was allocated. This removes the overhead of automatic memory management and gives you flexibility, but burdens the programmer.
 
-Sculk is likely to go in the second direction, to provide automatic memory management and minimize the performance impact.
+Despite the cognitive overhead, Sculk is likely to go in the third direction and delegate memory management to the programmer. This ensures no loss in performance and gives you full control over the resources you allocate.
 
+# Intrinsics
 
-## MemKey
+Without the ability to interact with the in-game Minecraft world, Sculk isn't very useful. To bridge this gap, Sculk employs *intrinsics*, which can be thought of as special functions that the compiler has specific knowledge of. Unlike all other functions, intrinsics can only be used, but not defined by the user, and are often responsible for affecting the in-game world.
 
-MemKey is a Sculk type that represents a key to some data living in storage. It is a copy type, and acts as an opaque handle to data. You often will not interact with this type unless you are doing explicit memory manipulation. It is not possible to construct a MemKey directly - these can only be created by the memory allocator.
+A simple example of an intrinsic is `setblock`, with the following usage:
+```rust
+setblock(0, 0, 0, "stone", SetBlock.Replace); // SetBlock is an enum
+```
+Which will set the block at the coordinates `(0, 0, 0)` to `stone`, `Replace`ing whatever block was there.
+You can pass whatever arguments you need, and they don't need to be constants, meaning values that are computed at runtime are perfectly fine too.
+
+Intrinsics, more often than not, are just reflections of in-game commands adapted to work with Sculk. 
