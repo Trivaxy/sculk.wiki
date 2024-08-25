@@ -416,7 +416,7 @@ fn foo() {
 # Command Literals ✓
 While many things are possible using only Sculk, there are rare scenarios where you simply cannot express an action using only Sculk code. The solution in this scenario is to use *command literals*, which allow you to embed commands directly into your files.
 ```rust
-fn tp_all_to(x: int, y: int, z: int) {
+special fn tp_all_to(x: int, y: int, z: int) {
     /summon minecraft:marker 0 0 0 {Tags: ["tmptp"]};
     /execute as @e[tag=tmptp,limit=1] store result entity @s Pos[0] double 1 run scoreboard players get #x test.tp_all_to;
     /execute as @e[tag=tmptp,limit=1] store result entity @s Pos[1] double 1 run scoreboard players get #y test.tp_all_to;
@@ -425,9 +425,11 @@ fn tp_all_to(x: int, y: int, z: int) {
     /kill @e[tag=tmptp,limit=1];
 }
 ```
-Command literals are prefixed with a `/` and must end with a `;`. Anything can be put into a command literal, even if it is an invalid Minecraft command. The compiler will insert the literal in the position it appears in when generating the output .mcfunction files. You can place command literals anywhere a statement is expected. Macros work as well by using `/$`, however, this makes it more complicated to call the Sculk function and it is generally discouraged.
+Command literals are prefixed with a `/` and must end with a `;`. Anything can be put into a command literal, even if it is an invalid Minecraft command. The compiler will insert the literal in the position it appears in when generating the output .mcfunction files.
 
-Bear in mind that command literals should never be your first resort. They are meant to be used only when necessary, as they are not be checked by the compiler and can produce erratic or incorrect behavior if used improperly.
+Notice the `special` keyword in the function definition. Command literals may only be placed inside `special` functions anywhere a statement is expected. Macros work as well by using `/$`, however, this makes it more complicated to call the Sculk function and it is generally discouraged.
+
+Bear in mind that command literals should never be your first resort. They are meant to only be used when there no alternative exists, and much of their usage happens within Sculk's standard library to bridge the language with commands in a safe way.
 
 TODO: Add a link/tutorial on how to make command literals interface with regular sculk code. Bit of a topic
 
