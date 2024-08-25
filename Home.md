@@ -416,13 +416,16 @@ fn foo() {
 # Command Literals ✓
 While many things are possible using only Sculk, there are rare scenarios where you simply cannot express an action using only Sculk code. The solution in this scenario is to use *command literals*, which allow you to embed commands directly into your files.
 ```rust
-special fn tp_all_to(x: int, y: int, z: int) {
-    /summon minecraft:marker 0 0 0 {Tags: ["tmptp"]};
-    /execute as @e[tag=tmptp,limit=1] store result entity @s Pos[0] double 1 run scoreboard players get #x test.tp_all_to;
-    /execute as @e[tag=tmptp,limit=1] store result entity @s Pos[1] double 1 run scoreboard players get #y test.tp_all_to;
-    /execute as @e[tag=tmptp,limit=1] store result entity @s Pos[2] double 1 run scoreboard players get #z test.tp_all_to;
-    /execute at @e[tag=tmptp,limit=1] run tp @a ~ ~ ~;
-    /kill @e[tag=tmptp,limit=1];
+special fn random(min: int, max: int) -> int {
+    let result = 0;
+    /execute store result storage sculk min int 1 run scoreboard players get v0.0 random;
+    /execute store result storage sculk max int 1 run scoreboard players get v1.0 random;
+    /execute store result score v3.0 random run function sculk:random_inner with storage sculk;
+    return result;
+}
+
+special fn random_inner() {
+    /$return run random value $(min)..$(max);
 }
 ```
 Command literals are prefixed with a `/` and must end with a `;`. Anything can be put into a command literal, even if it is an invalid Minecraft command. The compiler will insert the literal in the position it appears in when generating the output .mcfunction files.
